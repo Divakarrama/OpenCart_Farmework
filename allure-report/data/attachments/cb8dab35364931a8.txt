@@ -1,5 +1,5 @@
 [OK] Starting browser: chromium
-[OK] Headless mode: False (headed=True)
+[OK] Headless mode: True (headed=False)
 [INFO] Navigating to: https://tutorialsninja.com/demo/
 [TRACE] Tracing enabled - capturing screenshots and actions
 [RESULT] Test 'test_invalid_user_login' result: [PASS]
