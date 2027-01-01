@@ -3,13 +3,15 @@ name: Playwright Tests
 on:
   push:
     branches:
-      -master
-      - Opnecart-branch
+      - master
+      - Opencart-branch
 
   pull_request:
     branches:
-      -master
-      - Opnecart-branch
+      - master
+      - Opencart-branch
+
+  workflow_dispatch:
 
 jobs:
   playwright:
@@ -22,7 +24,6 @@ jobs:
       options: --user 1001
 
     steps:
-
       - name: Checkout Repository
         uses: actions/checkout@v5
 
@@ -37,7 +38,7 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          pip install -r requirements.txt
+          python -m pip install -r requirements.txt
 
       - name: Install Playwright Browsers
         run: |
@@ -46,8 +47,8 @@ jobs:
       - name: Run Tests
         run: |
           pytest tests \
-          --browser chromium \
-          --alluredir=reports/allure-results
+            --browser chromium \
+            --alluredir=reports/allure-results
 
       - name: Upload Allure Results
         if: always()
